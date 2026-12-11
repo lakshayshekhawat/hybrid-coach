@@ -1,0 +1,18 @@
+# Personal data and plan: never commit
+plans/lakshay-plan.js
+plans/*.private.js
+*.pdf
+PRD.md
+HANDOFF.md
+exports/
+hybrid-coach-*.json
+gym-log.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+
+# Local design-tool cache
+.impeccable/

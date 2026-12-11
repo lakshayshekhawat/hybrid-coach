@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Coach</title>
+<meta name="claude:search" content="A personal training log for people who lift, swim and run. Each day shows the scheduled sessions, takes per-meal calories and protein, a morning check-in for weight, sleep and niggles, and a weekly review that applies the plan's progression and pain rules. Phone-first with a bottom tab bar. Also known as a fitness tracker or workout journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"><p class="loading">Loading your log…</p></div>
+<noscript>Hybrid Coach needs JavaScript.</noscript>
+<script src="js/engine.js"></script>
+<script src="js/storage.js"></script>
+<script src="plans/starter-plan.js"></script>
+<!-- Optional personal plan. Not part of the public repo; missing file is fine. -->
+<script src="plans/lakshay-plan.js" onerror="void 0"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
