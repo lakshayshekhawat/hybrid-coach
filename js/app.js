@@ -493,6 +493,18 @@
   }
 
   /* ---------- events ---------- */
+  // Reflect an auto-set status in place (a full render() would drop focus from the field being edited).
+  function showStatus(key, st) {
+    document.querySelectorAll(`[data-act="status"][data-k="${key}"]`).forEach((b) => {
+      const on = b.dataset.s === st; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
+    const head = document.querySelector(`[data-act="toggle"][data-k="${key}"]`);
+    if (!head) return;
+    const card = head.closest('.sess');
+    if (card) { card.classList.remove('s-done', 's-modified', 's-skipped'); card.classList.add('s-' + st); }
+    const pill = head.querySelector('.pill');
+    if (pill) { pill.className = 'pill p-' + st; pill.textContent = STAT[st]; }
+  }
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.id === 's-plan') { S.settings.planId = t.value; Store.saveSettings(S.settings); resolvePlan(); S.date = E.today(); S.weekStart = E.weekStart(S.date); render(); return; }
@@ -506,7 +518,7 @@
     if (f.startsWith('sessions.')) {
       const key = f.split('.')[1];
       const rec = ensureSession(day, key);
-      if (f.includes('.log.') && !rec.status) rec.status = 'done';
+      if (f.includes('.log.') && !rec.status) { rec.status = 'done'; showStatus(key, 'done'); }
     }
     setPath(day, f, v);
     dirty(S.date);
